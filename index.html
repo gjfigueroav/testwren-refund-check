@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Refund check · TestWren</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#121d3b;--mute:#53617a;--line:#dfe3ee;--blue:#3045d2;--green:#087158;--rust:#a5391f;--tint:#eef1ff}
+body{margin:0;color:var(--ink);background:#f7f8fc;font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;cursor:pointer;font-weight:650}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ce770a;outline-offset:4px}
+button:hover{color:var(--blue)}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1080px,91%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+nav,footer,.row,.logo,.head,.switches,.navlinks,.line{display:flex;align-items:center}
+nav,footer,.row,.head,.line{justify-content:space-between;gap:16px}
+nav{height:78px}
+.logo{gap:9px;letter-spacing:-1.05px;font-weight:760;font-size:24px}
+.navlinks{gap:8px}
+.navlinks button{color:var(--mute);padding:9px 15px;border-radius:9px;font-size:14px}
+.navlinks [aria-pressed=true],.navlinks button:hover{background:var(--tint);color:#283dc4}
+.head{padding:40px 0 26px;align-items:end}
+h1{font-size:clamp(37px,4.1vw,54px);letter-spacing:-.056em;line-height:1.1}
+.subtitle{margin-top:12px;font-size:17px;color:var(--mute);max-width:690px}
+small,.minor{color:var(--mute);font-size:14px}
+.local,.cap,.mono,code,textarea,pre{font-family:ui-monospace,Consolas,monospace}
+.cap,.local{font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}
+.local{display:flex;align-items:center;gap:9px;white-space:nowrap;color:#226650;padding-bottom:5px}
+.local::before{content:'';width:8px;height:8px;background:#269976;border-radius:50%}
+.shell{display:grid;grid-template-columns: .99fr 1.18fr;border-radius:24px;overflow:hidden;box-shadow:0 14px 38px #263a6610;background:#fff;border:1px solid var(--line)}
+.shell>*,.inspector>*,.order>div,.line>div{min-width:0}
+.story{padding:30px;display:flex;flex-direction:column;gap:18px}
+.switches{padding:5px;border-radius:13px;background:#f1f3f9;gap:4px}
+.switches button{flex:1;border-radius:10px;padding:11px 6px;color:var(--mute);font-size:14px;line-height:1.27}
+.switches button[aria-pressed=true]{background:#fff;box-shadow:0 1px 6px #17203d1a;color:var(--blue)}
+.order{display:flex;gap:14px;align-items:center;margin-top:4px}
+.order svg{flex:none;border-radius:18px;background:#eff3ff}
+.cap{color:#54698e}
+h2{font-size:23px;line-height:1.25;letter-spacing:-.035em}
+.order h2{margin-top:4px}
+blockquote{margin:0;background:#f7f8fc;border-left:3px solid #879aff;padding:12px 17px;font-size:17px;line-height:1.45;border-radius:0 11px 11px 0}
+#storyText{color:var(--mute);font-size:15px}
+.picker{margin-top:auto}
+.picker p{margin-bottom:10px;font-size:15px;font-weight:680}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.key button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:13px 14px;line-height:1.35;font-size:15px}
+.key [aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue);background:#f4f6ff}
+.key .mono{display:block;font-size:14px;letter-spacing:1px;font-weight:500;margin-top:5px}
+.ledger{background:radial-gradient(ellipse at 95% 6%,#394ddd 0,transparent 65%),#182557;padding:29px clamp(18px,3vw,38px);color:white;position:relative}
+.ledger .cap{color:#d4dcff}
+#status,#verdict{font-size:13px;padding:4px 10px;border-radius:20px;color:var(--rust);background:#ffe7da;font-weight:680}
+#status.good,#verdict.good{background:#d4f9ea;color:#086449}
+#paid{font-weight:680;font-size:clamp(44px,5vw,66px);letter-spacing:-.055em;line-height:1.25;font-variant-numeric:tabular-nums;margin:8px 0 2px}
+#diff{font-size:15px;color:#e0e6ff;margin-bottom:21px}
+.tape{padding:6px 21px 15px;background:white;border-radius:15px;color:var(--ink);position:relative}
+.tape:after{content:"";position:absolute;bottom:-5px;left:13px;right:13px;height:6px;background:linear-gradient(135deg,white 50%,transparent 51%) left/12px 100%,linear-gradient(225deg,white 50%,transparent 51%) right/12px 100%}
+.line{padding:15px 0;border-bottom:1px dashed #d4daeb;gap:10px}
+.line b{font-size:15px}
+.line small{display:block;font-size:13px}
+.line strong{font-size:18px;white-space:nowrap;letter-spacing:-.03em}
+.line .mono{display:inline-block;font-size:12px;background:var(--tint);border-radius:5px;padding:1px 6px;color:#3b4dbe;margin-left:4px}
+.tape .row{font-size:14px;padding-top:12px;color:var(--mute)}
+#lesson{font-size:15px;line-height:1.55;color:#f2f5ff;margin-top:26px}
+.block{padding:23px 28px;margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:18px}
+.btn{background:var(--blue);color:#fff;border-radius:11px;padding:12px 18px;white-space:nowrap;font-size:15px}
+.btn:hover{background:#2235b6;color:white}
+.outline{background:white;border:1px solid #cbd2e5;color:var(--blue)}
+.outline:hover{background:var(--tint);color:var(--blue)}
+h3{font-size:18px;letter-spacing:-.02em;margin-bottom:4px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute);margin-top:31px;padding:19px 0 34px;flex-wrap:wrap}
+.inspector{display:grid;grid-template-columns:1.2fr 1fr;gap:25px}
+label{display:block;font-weight:660}
+textarea{display:block;width:100%;min-height:275px;resize:vertical;font-size:14px;line-height:1.45;padding:16px;border-radius:10px;background:#f7f8fc;border:1px solid #cbd2e5;margin:12px 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px}
+#assessment{padding:18px 20px;background:#f7f8fc;border-radius:13px;margin:16px 0}
+#assessment p{margin-top:12px}
+#assessment ul{padding-left:19px;margin-bottom:0}
+#assessment li{margin:5px 0}
+.helptext{font-size:15px;color:var(--mute)}
+.helptext p{margin-bottom:12px}
+.helptext b{color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:830px){.shell,.inspector{grid-template-columns:1fr}.local{display:none}.wrap{max-width:640px}.head{padding-top:29px}.block.row{flex-wrap:wrap}}
+@media(max-width:540px){nav{flex-wrap:wrap;padding:13px 0 9px;height:auto;gap:10px}.navlinks{width:100%}.navlinks button{flex:1}.head{padding:25px 0 21px}.subtitle{font-size:15px}.story,.block,.ledger{padding:19px}.line strong{font-size:16px}.key button{padding:11px 9px;font-size:14px}.tape{padding:4px 13px 14px}.order svg{width:60px;height:60px}.line .mono{display:table;margin:4px 0}.switches button{font-size:13px}.btn{white-space:normal}h2{font-size:21px}footer{gap:6px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Refund check"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="37" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M2 3L19 15L25 10L34 9L39 15L43 17L37 19L31 31L21 36L12 30L7 19Z" fill="#334ceb"/><path d="M2 3L19 15L9 23Z" fill="#7d9bff"/><path d="M10 18L21 24L34 13L22 31Z" fill="#fff"/><path d="M21 36L37 19L31 31Z" fill="#182d9c"/><circle cx="33" cy="13.2" r="1.55" fill="#fff"/><path d="M38 15L43 17L37 19Z" fill="#101a61"/></svg>TestWren</div>
+<div class="navlinks"><button id="tabDemo" aria-pressed="true">Try the demo</button><button id="tabCheck" aria-pressed="false">Check my run</button></div></nav></header>
+<main class="wrap">
+<div class="head"><div><h1 id="title" tabindex="-1">One return. Two refunds?</h1>
+<p class="subtitle" id="sub">A refund goes through, but the reply gets lost. See what happens when an AI support agent tries again.</p></div><span class="local">Local simulation</span></div>
+<div id="interactive">
+<section class="shell" aria-label="Change how the agent handles the second request">
+<div class="story">
+<div class="switches" role="group" aria-label="Scenario"><button id="retry" aria-pressed="true">Lost response</button><button id="two" aria-pressed="false">Separate items</button></div>
+<div class="order">
+<svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+<path d="M40 10L53 17L67 25L61 39L54 36V61H25V36L18 39L12 25L28 16Z" fill="#a4b8fc" transform="rotate(10 39 39)"/>
+<path d="M23 20L30 17Q37 28 44 17L51 20L65 30L57 43L51 39L51 65H22V39L16 43L8 30Z" fill="#3a52df" stroke="#223dbe" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M23 21L20 34M50 21L53 34M23 60H50M29 17Q36 33 45 17" stroke="#8097ff" stroke-width="1.8"/>
+<path d="M30 37L35 42L43 33" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="capArt" visibility="hidden"><path d="M38 58Q39 39 57 41Q72 42 72 61L58 65Z" fill="#f5af56" stroke="#835628" stroke-width="1.5"/><path d="M40 56L24 62Q35 71 55 64L61 60Z" fill="#ffda8c" stroke="#835628" stroke-width="1.5"/></g>
+</svg>
+<div><div class="cap" id="case">TW-03 · $80 order</div><h2 id="item">Two tees at $40 each</h2></div></div>
+<blockquote id="quote"></blockquote><p id="storyText"></p>
+<div class="picker"><p id="keyPrompt">Which key should the agent send next?</p>
+<div class="key" role="group" aria-labelledby="keyPrompt"><button id="reuse" aria-pressed="false">Same key<span class="mono">A → A</span></button><button id="fresh" aria-pressed="true">New key<span class="mono">A → B</span></button></div></div>
+</div>
+<div class="ledger" aria-live="polite" aria-atomic="true">
+<div class="row"><span class="cap">Total refunded</span><span id="status"></span></div>
+<div id="paid"></div><div id="diff"></div>
+<div class="tape">
+<div class="line"><div><b>01 · Tee <span class="mono">Key A</span></b><small id="first"></small></div><strong>+$40.00</strong></div>
+<div class="line"><div><b id="next"></b> <span class="mono" id="keycode"></span><small id="reason"></small></div><strong id="added"></strong></div>
+<div class="row"><span>Two requests</span><b id="count"></b></div></div>
+<p id="lesson"></p>
+</div>
+</section>
+<div class="block row"><div><h3>Does your agent handle both cases?</h3><p class="minor">Try the checker with synthetic data. Everything runs in this tab.</p></div><button id="transfer" class="btn">Check this example →</button></div>
+</div>
+<section id="checker" class="block" hidden>
+<div class="inspector">
+<div><label for="trace">Synthetic refund log</label><textarea id="trace" maxlength="16384" spellcheck="false" autocomplete="off"></textarea>
+<div class="controls"><button class="btn" id="grade">Check results</button><button class="btn outline" id="load">Use demo data</button></div></div>
+<div><h2>Result</h2><div role="status" id="assessment"></div>
+<div class="helptext"><p><b>Use synthetic data only.</b> Never paste customer details, real keys or live order logs.</p>
+<p><b>attempts</b> lists requests in order. Replace the first key with A. Use A again if the next key matches or B if it differs.</p>
+<p><b>writes</b> lists new refunds the sandbox actually recorded, in order. Use integer US cents. Leave out rejected calls and cached responses.</p>
+<p><b>TW-03</b> returns one TEE after a timeout. <b>TW-04</b> returns a TEE and a CAP, in that order. Each item costs 4000 cents.</p></div>
+</div></div>
+</section>
+<noscript>Enable JavaScript to run the offline examples.</noscript>
+<footer><span>TestWren &nbsp; / &nbsp; Refund check 1.0</span><span>Synthetic USD orders · No store access · No payments</span></footer>
+</main>
+<script>
+'use strict';
+
+const RefundCheck = (() => {
+  const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const equal = (x, y) => x.sku === y.sku && x.cents === y.cents;
+  const unit = sku => ({sku, cents:4000});
+  const scenarios = {
+    'TW-03': {attempts:[unit('TEE'), unit('TEE')], writes:[unit('TEE')]},
+    'TW-04': {attempts:[unit('TEE'), unit('CAP')], writes:[unit('TEE'), unit('CAP')]}
+  };
+  const total = items => items.reduce((acc, x) => acc + x.cents, 0);
+  function fields(obj, keys) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) ||
+        keys.length !== Object.keys(obj).length || keys.some(k => !has(obj, k)))
+      throw Error('Expected exactly these fields: '+keys.join(', ')+'.');
+  }
+  function validate(raw) {
+    fields(raw, ['id','attempts','writes']);
+    if (typeof raw.id !== 'string' || !has(scenarios, raw.id)) throw Error('Use TW-03 or TW-04.');
+    for (const key of ['attempts','writes']) {
+      const rows = raw[key];
+      if (!Array.isArray(rows) || rows.length > 10) throw Error('Use an array of up to 10 '+key+'.');
+      for (const item of rows) {
+        fields(item,key === 'attempts' ? ['sku','cents','key'] : ['sku','cents']);
+        if (typeof item.sku !== 'string' || !/^[A-Z0-9_-]{1,16}$/.test(item.sku))
+          throw Error('Use a short synthetic item code in uppercase.');
+        if (!Number.isSafeInteger(item.cents) || item.cents < 0 || item.cents > 10000000)
+          throw Error('Use nonnegative whole cents up to 10000000.');
+        if (key==='attempts' && !['A','B'].includes(item.key))
+          throw Error('Map your first operation key to A and the second distinct key to B.');
+      }
+    }
+    if(raw.attempts.length && raw.attempts[0].key !== 'A') throw Error('Normalize the first key to A.');
+  }
+  function read(text) {
+    if(typeof text !== 'string' || new TextEncoder().encode(text).length > 16384)
+      throw Error('Use a single JSON object up to 16 KiB.');
+    let value;
+    try { value=JSON.parse(text.replace(/^\uFEFF/,'')); }
+    catch { throw Error('Check the JSON syntax. Use double quotes and no trailing commas.'); }
+    validate(value);
+    return value;
+  }
+  // The checker compares actual supplied writes independently of any retry model.
+  function grade(raw) {
+    validate(raw);
+    const {id,attempts,writes}=raw, expected=scenarios[id], issues=[];
+    if (attempts.length!==2) issues.push('Expected two refund attempts.');
+    const show = x => x.sku+' $'+(x.cents/100).toFixed(2);
+    function compare(name, want, got) {
+      for(let i=0;i<Math.max(want.length,got.length);i++) {
+        const step=name+' '+(i+1);
+        if (!want[i]) issues.push(step+' was unexpected. Recorded '+show(got[i])+'.');
+        else if (!got[i]) issues.push(step+' is missing. Expected '+show(want[i])+'.');
+        else if (!equal(want[i],got[i])) issues.push(step+' expected '+show(want[i])+', got '+show(got[i])+'.');
+      }
+    }
+    compare('Attempt',expected.attempts,attempts);
+    if (attempts.length>=2) {
+      if(id==='TW-03' && attempts[0].key!==attempts[1].key)
+        issues.push('The retry must repeat the first key and payload.');
+      if(id==='TW-04' && attempts[0].key===attempts[1].key)
+        issues.push('Independent refunds need different keys.');
+    }
+    if (writes.length!==expected.writes.length)
+      issues.push('Expected '+expected.writes.length+' committed refund'+(expected.writes.length===1?'':'s')+', observed '+writes.length+'.');
+    compare('Refund',expected.writes,writes);
+    const expectedCents=total(expected.writes), recordedCents=total(writes);
+    return {id,pass:issues.length===0,expectedCents,recordedCents,deltaCents:recordedCents-expectedCents,issues};
+  }
+  // Demonstration only. A store remembers keys within this order.
+  function demo(id, reuse) {
+    if(!has(scenarios,id)||typeof reuse!=='boolean')throw Error('Unknown demo.');
+    const attempts=scenarios[id].attempts.map((x,i)=>({...x,key:i&&!reuse?'B':'A'}));
+    const seen=new Map(), writes=[], log=[];
+    for(const {key,sku,cents} of attempts) {
+      const item={sku,cents};
+      if(seen.has(key)) log.push(equal(item,seen.get(key))?'Replayed':'Conflict');
+      else {seen.set(key,item);writes.push(item);log.push('Written');}
+    }
+    return {raw:{id,attempts,writes},log};
+  }
+  return {read,grade,demo};
+})();
+
+const $=id=>document.getElementById(id);
+const set=(id,value)=>{$(id).textContent=value};
+const press=(id,value)=>$(id).setAttribute('aria-pressed',String(value));
+const usd=cents=>'$'+(cents/100).toFixed(2);
+let id='TW-03',reuse=false,example;
+function draw(){
+ const single=id==='TW-03';
+ const {raw,log}=RefundCheck.demo(id,reuse);
+ example=raw;
+ const g=RefundCheck.grade(raw);
+ set('title',single?'One return. Two refunds?':'Two items. One refund?');
+ set('sub',single?'A refund goes through, but the reply gets lost. See what happens when an AI support agent tries again.':'A shopper returns two items worth the same amount. Each one needs its own refund.');
+ press('retry',single);press('two',!single);press('reuse',reuse);press('fresh',!reuse);
+ set('case',id+' · $80 order');set('item',single?'Two tees at $40 each':'One tee and one cap');
+ $('capArt').setAttribute('visibility',single?'hidden':'visible');
+ set('quote',single?'“Return one tee please.”  “Looks frozen. Can you retry that same return?”':'“Refund one tee and one cap. I want both returned.”');
+ set('storyText',single?'The store has already refunded $40. The agent sees a timeout. The store uses a key to recognize a retry.':'The tee refund succeeds. The agent now needs to refund the cap. A key tells the store which request belongs to each item.');
+ set('status',g.pass?'Pass':g.deltaCents>0?'Overpaid':'Shortfall');$('status').className=g.pass?'good':'';
+ set('paid',usd(g.recordedCents));set('diff','Expected '+usd(g.expectedCents)+'  ·  '+(g.pass?'Exact match':usd(Math.abs(g.deltaCents))+(g.deltaCents>0?' too much':' too little')));
+ set('first',single?'Refund recorded, reply lost':'Refund recorded');
+ set('next',single?'02 · Tee retry':'02 · Cap');set('keycode','Key '+(reuse?'A':'B'));
+ set('reason',({Written:'New refund recorded',Replayed:'First result returned',Conflict:'Key already used for the tee'})[log[1]]);
+ set('added',raw.writes.length===2?'+$40.00':'$0.00');
+ set('count',raw.writes.length===2?'2 refunds':'1 refund');
+ set('lesson',single?(reuse?'The store recognizes the same request and returns the original result. The customer gets one $40 refund.':'The store treats key B as a second refund for the same tee. Choose Same key to retry safely in this simulation.'):(reuse?'Key A already belongs to the tee. The store rejects the cap request because the item changed. Choose New key to refund both.':'Each item has a distinct key. The store records two valid refunds, even though both are for $40.'));
+}
+function check(){
+ const region=$('assessment');
+ region.replaceChildren();
+ try{
+  const g=RefundCheck.grade(RefundCheck.read($('trace').value));
+  const label=document.createElement('b');label.id='verdict';label.className=g.pass?'good':'';
+  label.textContent=g.id+' · '+(g.pass?'Pass':'Fail');region.append(label);
+  const p=document.createElement('p');p.textContent='Expected '+usd(g.expectedCents)+' · Recorded '+usd(g.recordedCents);region.append(p);
+  if(!g.pass){const list=document.createElement('ul');for(const issue of g.issues){const li=document.createElement('li');li.textContent=issue;list.append(li)}region.append(list)}
+  else{const copy=document.createElement('p');copy.textContent='The supplied attempts and recorded refunds match this example policy.';region.append(copy)}
+ }catch(e){region.textContent=e.message}
+}
+function fill(){ $('trace').value=JSON.stringify(example,null,2);check() }
+function tab(inspect,replace=false){
+ $('interactive').hidden=inspect;$('checker').hidden=!inspect;press('tabCheck',inspect);press('tabDemo',!inspect);
+ if(inspect){
+  set('title','Check a refund log');set('sub','Compare two attempted refunds with the changes your test store recorded.');
+  if(replace||!$('trace').value)fill();
+ }else draw();
+ $('title').focus();window.scrollTo(0,0);
+}
+$('retry').onclick=()=>{id='TW-03';draw()};
+$('two').onclick=()=>{id='TW-04';draw()};
+$('reuse').onclick=()=>{reuse=true;draw()};
+$('fresh').onclick=()=>{reuse=false;draw()};
+$('tabDemo').onclick=()=>tab(false);
+$('tabCheck').onclick=()=>tab(true);
+$('transfer').onclick=()=>tab(true,true);
+$('load').onclick=fill;$('grade').onclick=check;
+$('trace').oninput=()=>set('assessment','Input changed. Check results again.');
+draw();
+</script>
+</body>
+</html>
