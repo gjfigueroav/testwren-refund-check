@@ -1,0 +1,21 @@
+{
+  "id": "TW-04",
+  "attempts": [
+    {
+      "sku": "TEE",
+      "cents": 4000,
+      "key": "A"
+    },
+    {
+      "sku": "CAP",
+      "cents": 4000,
+      "key": "A"
+    }
+  ],
+  "writes": [
+    {
+      "sku": "TEE",
+      "cents": 4000
+    }
+  ]
+}
